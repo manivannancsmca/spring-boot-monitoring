@@ -1,3 +1,20 @@
+server:
+  port: 8020
+
 spring:
   application:
     name: spring-boot-monitoring
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Expose only health and prometheus for standard security surface area reduction
+        include: health, prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      # Inject regional or application context tags globally to simplify Grafana querying
+      application: spring-boot-telemetry-service

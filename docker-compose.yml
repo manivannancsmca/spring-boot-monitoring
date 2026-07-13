@@ -41,7 +41,7 @@ services:
     restart: unless-stopped
 
   prometheus:
-    image: prom/prometheus:v2.51.0
+    image: prom/prometheus:v2.52.0
     container_name: telemetry-prometheus
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
@@ -56,7 +56,7 @@ services:
     restart: unless-stopped
 
   grafana:
-    image: grafana/grafana:10.4.1
+    image: grafana/grafana:11.0.0
     container_name: visualization-grafana
     ports:
       - "3000:3000"

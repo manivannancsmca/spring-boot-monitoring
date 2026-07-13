@@ -7,6 +7,7 @@ networks:
 volumes:
   prometheus-data:
   grafana-data:
+  alertmanager-data:
 
 services:
   app:
@@ -51,6 +52,21 @@ services:
       - '--storage.tsdb.path=/prometheus'
     ports:
       - "9090:9090"
+    networks:
+      - monitoring-fabric
+    restart: unless-stopped
+
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    container_name: alerts-manager
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager-data:/alertmanager
+    command:
+      - '--config.file=/etc/alertmanager/alertmanager.yml'
+      - '--storage.path=/alertmanager'
+    ports:
+      - "9093:9093"
     networks:
       - monitoring-fabric
     restart: unless-stopped

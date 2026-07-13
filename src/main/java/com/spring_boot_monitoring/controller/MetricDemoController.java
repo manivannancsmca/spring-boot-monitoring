@@ -25,7 +25,7 @@ public class MetricDemoController {
     @GetMapping("/allocate")
     public String simulateMemoryAllocation() {
         // Allocates strings to simulate memory consumption
-        for (int i = 0; i < 5000; i++) {
+        for (int i = 0; i < 20000; i++) {
             String uuid = UUID.randomUUID().toString();
             leakSimulator.put(uuid, uuid);
         }

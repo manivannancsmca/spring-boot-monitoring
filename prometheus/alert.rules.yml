@@ -1,0 +1,24 @@
+groups:
+  - name: ContainerResourceAlerts
+    rules:
+      # 1. Critical Alert: The Container was killed violently by the kernel OOM-Killer
+      - alert: ContainerOOMKilled
+        expr: time() - container_last_seen{name="spring-boot-app"} > 60
+        for: 0m
+        labels:
+          severity: critical
+          tier: infrastructure
+        annotations:
+          summary: "Container {{ $labels.name }} died abruptly"
+          description: "The container has disappeared from cAdvisor tracking. This usually indicates an Out-Of-Memory (OOM) termination event by the system kernel."
+
+      # 2. Warning Alert: Container Memory saturation is dangerously high
+      - alert: ContainerMemorySaturationRisk
+        expr: (container_memory_working_set_bytes{name="spring-boot-app"} / container_spec_memory_limit_bytes{name="spring-boot-app"}) * 100 > 85
+        for: 2m
+        labels:
+          severity: warning
+          tier: infrastructure
+        annotations:
+          summary: "Container {{ $labels.name }} running out of memory bounds"
+          description: "Memory footprint has exceeded 85% of assigned limits for over 2 minutes. Current usage: {{ printf \"%.2f\" $value }}%."

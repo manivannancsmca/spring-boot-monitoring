@@ -11,3 +11,11 @@ scrape_configs:
   - job_name: 'cadvisor'
     static_configs:
       - targets: ['cadvisor:8080']
+
+rule_files:
+  - "alert.rules.yml"       # Read rules relative to configuration context directory
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['alertmanager:9093']

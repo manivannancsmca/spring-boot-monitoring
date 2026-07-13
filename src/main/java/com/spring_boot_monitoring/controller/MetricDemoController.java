@@ -19,7 +19,7 @@ public class MetricDemoController {
         while (System.currentTimeMillis() < target) {
             Math.sin(Math.random());
         }
-        return "Work completed successfully";
+        return "Work completed successfully...";
     }
 
     @GetMapping("/allocate")

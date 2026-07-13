@@ -22,3 +22,13 @@ groups:
         annotations:
           summary: "Container {{ $labels.name }} running out of memory bounds"
           description: "Memory footprint has exceeded 85% of assigned limits for over 2 minutes. Current usage: {{ printf \"%.2f\" $value }}%."
+      # 3. Application Alert: JVM Heap Memory saturation is too high
+      - alert: SpringBootJVMHeapSpike
+        expr: (jvm_memory_used_bytes{area="heap"} / jvm_memory_max_bytes{area="heap"}) * 100 > 85
+        for: 1m
+        labels:
+          severity: warning
+          tier: application
+        annotations:
+          summary: "Spring Boot JVM Heap approaching capacity"
+          description: "Internal JVM heap utilization has breached 85% for over 1 minute. Current Heap Allocation: {{ printf \"%.2f\" $value }}%."

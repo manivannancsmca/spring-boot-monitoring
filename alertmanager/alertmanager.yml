@@ -1,21 +1,22 @@
 global:
   resolve_timeout: 5m
-  # Global fallback SMTP configuration (can be overwritten at the receiver level)
-  smtp_smarthost: 'smtp.gmail.com:587'                     # Google TLS SMTP Endpoint
-  smtp_from: 'manivannancsmca@gmail.com'                # Mailbox sending the alert
-  smtp_auth_username: 'manivannancsmca@gmail.com'
-  smtp_auth_password: 'pleu oxgy tsmi ribp'                # <-- Your 16-character App Password here
-  smtp_require_tls: true
+  smtp_smarthost: 'smtp.gmail.com:587'
+  smtp_from: 'your-email@gmail.com'                # <-- Your actual Gmail address
+  smtp_auth_username: 'your-email@gmail.com'        # <-- Your actual Gmail address
+  smtp_auth_password: 'xxxx xxxx xxxx xxxx'        # <-- Your 16-character Google App Password
 
 route:
   group_by: ['alertname', 'cluster', 'service']
   group_wait: 10s
-  group_interval: 2m
+  group_interval: 30s                               # Temporarily shortened for fast verification testing
   repeat_interval: 1h
   receiver: 'gmail-oncall-notifications'
 
 receivers:
   - name: 'gmail-oncall-notifications'
     email_configs:
-      - to: 'your-personal-or-team-mailbox@domain.com'     # <-- Where alerts should be sent
-        send_resolved: true                                # Sends a follow-up email when the app recovers
+      - to: 'your-email@gmail.com'                  # <-- Where you want to receive the email
+        send_resolved: true
+        require_tls: true                           # Explicitly enforce TLS connection profile
+        tls_config:
+          server_name: 'smtp.gmail.com'             # Prevents hostname mismatches during secure handshake
